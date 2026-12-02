@@ -1,0 +1,96 @@
+Snapshot:       clean-install
+Instance:       cp
+CPU(s):         2
+Disk space:     20.0GiB
+Memory size:    4.0GiB
+Mounts:         --
+Created:        Wed Nov 25 16:14:11 2026 EST
+Parent:         --
+Children:       task1-complete
+Comment:        --
+
+Snapshot:       task1-complete
+Instance:       cp
+CPU(s):         2
+Disk space:     20.0GiB
+Memory size:    4.0GiB
+Mounts:         --
+Created:        Wed Nov 25 17:43:32 2026 EST
+Parent:         clean-install
+Children:       day2-complete
+Comment:        --
+
+Snapshot:       day2-complete
+Instance:       cp
+CPU(s):         2
+Disk space:     20.0GiB
+Memory size:    4.0GiB
+Mounts:         ~/k8s-lab => /home/ubuntu/k8s-lab
+Created:        Tue Dec  1 20:30:49 2026 EST
+Parent:         task1-complete
+Children:       --
+Comment:        --
+Snapshot:       clean-install
+Instance:       worker1
+CPU(s):         2
+Disk space:     20.0GiB
+Memory size:    3.0GiB
+Mounts:         --
+Created:        Wed Nov 25 16:14:11 2026 EST
+Parent:         --
+Children:       task1-complete
+Comment:        --
+
+Snapshot:       task1-complete
+Instance:       worker1
+CPU(s):         2
+Disk space:     20.0GiB
+Memory size:    3.0GiB
+Mounts:         --
+Created:        Wed Nov 25 17:43:33 2026 EST
+Parent:         clean-install
+Children:       day2-complete
+Comment:        --
+
+Snapshot:       day2-complete
+Instance:       worker1
+CPU(s):         2
+Disk space:     20.0GiB
+Memory size:    3.0GiB
+Mounts:         --
+Created:        Tue Dec  1 20:30:50 2026 EST
+Parent:         task1-complete
+Children:       --
+Comment:        --
+Snapshot:       clean-install
+Instance:       worker2
+CPU(s):         2
+Disk space:     20.0GiB
+Memory size:    3.0GiB
+Mounts:         --
+Created:        Wed Nov 25 16:14:11 2026 EST
+Parent:         --
+Children:       task1-complete
+Comment:        --
+
+Snapshot:       task1-complete
+Instance:       worker2
+CPU(s):         2
+Disk space:     20.0GiB
+Memory size:    3.0GiB
+Mounts:         --
+Created:        Wed Nov 25 17:43:33 2026 EST
+Parent:         clean-install
+Children:       day2-complete
+Comment:        --
+
+Snapshot:       day2-complete
+Instance:       worker2
+CPU(s):         2
+Disk space:     20.0GiB
+Memory size:    3.0GiB
+Mounts:         --
+Created:        Tue Dec  1 20:30:50 2026 EST
+Parent:         task1-complete
+Children:       --
+Comment:        --

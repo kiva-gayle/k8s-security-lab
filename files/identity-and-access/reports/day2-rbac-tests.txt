@@ -1,0 +1,34 @@
+== default service account (should have no API access) ==
+PASS  default     no    list pods                                     (ns=demo)
+PASS  default     no    get secrets                                   (ns=demo)
+
+== app-reader ==
+PASS  app-reader  yes   get pods                                      (ns=demo)
+PASS  app-reader  yes   list services                                 (ns=demo)
+PASS  app-reader  no    get secrets                                   (ns=demo)
+PASS  app-reader  no    get pods --subresource=log                    (ns=demo)
+PASS  app-reader  no    delete pods                                   (ns=demo)
+PASS  app-reader  no    create deployments.apps                       (ns=demo)
+PASS  app-reader  no    list pods                                     (ns=kube-system)
+
+== deployer ==
+PASS  deployer    yes   create deployments.apps                       (ns=demo)
+PASS  deployer    yes   patch deployments.apps                        (ns=demo)
+PASS  deployer    yes   update deployments.apps --subresource=scale   (ns=demo)
+PASS  deployer    yes   get pods --subresource=log                    (ns=demo)
+PASS  deployer    no    get secrets                                   (ns=demo)
+PASS  deployer    no    delete deployments.apps                       (ns=demo)
+PASS  deployer    no    create pods --subresource=exec                (ns=demo)
+PASS  deployer    no    create rolebindings.rbac.authorization.k8s.io (ns=demo)
+PASS  deployer    no    create deployments.apps                       (ns=kube-system)
+
+== auditor ==
+PASS  auditor     yes   list pods                                     (ns=kube-system)
+PASS  auditor     yes   list deployments.apps                         (ns=demo)
+PASS  auditor     yes   list clusterrolebindings.rbac.authorization.k8s.io (ns=demo)
+PASS  auditor     no    get secrets                                   (ns=kube-system)
+PASS  auditor     no    get pods --subresource=log                    (ns=demo)
+PASS  auditor     no    delete pods                                   (ns=demo)
+PASS  auditor     no    create pods --subresource=exec                (ns=demo)
+
+== Summary: 25 passed, 0 failed ==

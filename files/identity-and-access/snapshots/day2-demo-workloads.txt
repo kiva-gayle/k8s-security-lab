@@ -1,0 +1,13 @@
+NAME                           READY   STATUS    RESTARTS      AGE
+pod/podinfo-86575bb759-k2cqh   1/1     Running   1 (57s ago)   39m
+pod/podinfo-86575bb759-z8wh4   1/1     Running   1 (57s ago)   39m
+
+NAME              TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)             AGE
+service/podinfo   ClusterIP   10.108.191.131   <none>        9898/TCP,9999/TCP   6d4h
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/podinfo   2/2     2            2           6d4h
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/podinfo-86575bb759   2         2         2       39m
+replicaset.apps/podinfo-c6497595d    0         0         0       6d4h

@@ -1,0 +1,15 @@
+NAME                        AGE
+serviceaccount/app-reader   55m
+serviceaccount/auditor      55m
+serviceaccount/default      6d4h
+serviceaccount/deployer     55m
+
+NAME                                        CREATED AT
+role.rbac.authorization.k8s.io/app-reader   2026-12-02T00:48:10Z
+role.rbac.authorization.k8s.io/deployer     2026-12-02T00:48:10Z
+
+NAME                                               ROLE              AGE   USERS   GROUPS   SERVICEACCOUNTS
+rolebinding.rbac.authorization.k8s.io/app-reader   Role/app-reader   55m                    demo/app-reader
+rolebinding.rbac.authorization.k8s.io/deployer     Role/deployer     55m                    demo/deployer
+NAME               ROLE                           AGE   USERS   GROUPS   SERVICEACCOUNTS
+security-auditor   ClusterRole/security-auditor   55m                    demo/auditor
